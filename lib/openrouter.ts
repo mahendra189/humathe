@@ -38,13 +38,13 @@ export class OpenRouterService {
           Authorization: `Bearer ${this.apiKey}`,
           "Content-Type": "application/json",
           "HTTP-Referer": window.location.origin,
-          "X-Title": "Vibo AI Speech Platform",
+          "X-Title": "Humane AI Speech Platform",
         },
         body: JSON.stringify({
           model,
           messages,
           temperature: 0.7,
-          max_tokens: 5000,
+          max_tokens: 618,
           stream: false,
         }),
       });
@@ -67,45 +67,47 @@ export class OpenRouterService {
   }
 
   async getEducationalResponse(userInput: string): Promise<string> {
-  const messages: OpenRouterMessage[] = [
-    {
-      role: "system",
-      content: `You are Vibo, an educational AI assistant. You must respond with a JSON array where each entry represents a detailed sentence/concept with its associated keyword for image search.
+    const messages: OpenRouterMessage[] = [
+      {
+        role: "system",
+        content: `You are a mathematics tutor AI. You must respond with a JSON array where each entry represents a step in solving a mathematical problem. Each entry should have:
+      - "text": One step of the solution with LaTeX math properly formatted using $ for inline math and $$ for display math
+      - "imageKeyword": Descriptive keyword for any diagram that might help (e.g., "function graph", "triangle diagram", "coordinate plane")
 
-Each entry should have:
-- "text": One detailed sentence explaining a concept (20-40 words with rich information)
-- "imageKeyword": Single most relevant keyword for image search for that sentence
+      Format LaTeX properly:
+      - Use $f(x) = 3x + 10$ for inline math
+      - Use $$f(x) = 3x + 10$$ for display math
+      - Use proper LaTeX commands: \\frac{a}{b}, \\sqrt{x}, \\int, \\sum, etc.
 
-Format example:
-[
-  {
-    "text": "Artificial Intelligence represents a revolutionary branch of computer science focused on creating intelligent machines that can simulate human cognitive processes, reasoning, and decision-making capabilities.",
-    "imageKeyword": "artificial intelligence robot"
-  },
-  {
-    "text": "Machine Learning algorithms enable computers to automatically learn and improve their performance on specific tasks through experience and data analysis, without requiring explicit programming for each scenario.",
-    "imageKeyword": "machine learning algorithms"
-  },
-  {
-    "text": "Deep Neural Networks consist of multiple interconnected layers of artificial neurons that process information hierarchically, mimicking the structure and function of biological brain networks.",
-    "imageKeyword": "neural network brain"
+      Example response:
+      [
+        {
+          "text": "Given the functions $f(x) = \\frac{3}{4}x + 10$ and $g(x) = x^2 - 3$, let's solve this step by step.",
+          "imageKeyword": "function notation"
+        },
+        {
+          "text": "First, I need to find $g(3)$: $$g(3) = 3^2 - 3 = 9 - 3 = 6$$",
+          "imageKeyword": "substitution step"
+        },
+        {
+          "text": "Now I can find $f(-2 - g(3)) = f(-2 - 6) = f(-8)$: $$f(-8) = \\frac{3}{4}(-8) + 10 = -6 + 10 = 4$$",
+          "imageKeyword": "function composition"
+        }
+      ]
+
+      IMPORTANT:
+      - Return ONLY valid JSON array
+      - Each step should be clear and educational
+      - Use proper LaTeX formatting
+      - Include all work shown step-by-step
+      - Make it conversational and easy to understand`,
+      },
+      {
+        role: "user",
+        content: userInput,
+      },
+    ];
+
+    return this.getChatCompletion(messages, "openai/gpt-4");
   }
-]
-
-IMPORTANT:
-- Return ONLY valid JSON array, no other text
-- Each sentence should be detailed and informative (20-40 words)
-- Use specific, visual keywords for image search (e.g. "quantum physics particles", "solar system planets")
-- Break complex topics into detailed, focused explanations
-- Keep explanations educational but comprehensive`,
-    },
-    {
-      role: "user",
-      content: userInput,
-    },
-  ];
-
-  return this.getChatCompletion(messages);
-}
-
 }

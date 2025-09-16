@@ -214,3 +214,38 @@ p {
 input:focus {
   outline: none !important;
 }
+
+/* Add after existing styles */
+
+/* KaTeX Math Styling */
+.katex {
+  font-size: 1.1em;
+}
+
+.katex-display {
+  margin: 1rem 0;
+  text-align: center;
+}
+
+/* Math content styling */
+.prose .katex {
+  font-size: inherit;
+}
+
+.prose .katex-display {
+  margin: 1.5rem 0;
+}
+
+/* Step-by-step styling */
+.math-step {
+  margin: 1rem 0;
+  padding: 1rem;
+  border-left: 3px solid #10b981;
+  background-color: #f0f9ff;
+  border-radius: 0 0.5rem 0.5rem 0;
+}
+
+.dark .math-step {
+  background-color: #1f2937;
+  border-left-color: #10b981;
+}

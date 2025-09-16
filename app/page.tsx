@@ -172,14 +172,14 @@ export default function Home() {
       imageMap.set(img.keyword.toLowerCase(), img.url);
     });
 
-    const timelineWithImages = timeline.map((entry: any) => {
-      const matchingImageUrl = imageMap.get(entry.imageKeyword?.toLowerCase()) || null;
-      return {
-        text: entry.text,
-        imageKeyword: entry.imageKeyword,
-        imageUrl: matchingImageUrl,
-      };
-    });
+    // const timelineWithImages = timeline.map((entry: any) => {
+    //   const matchingImageUrl = imageMap.get(entry.imageKeyword?.toLowerCase()) || null;
+    //   return {
+    //     text: entry.text,
+    //     imageKeyword: entry.imageKeyword,
+    //     imageUrl: matchingImageUrl,
+    //   };
+    // });
 
     setConversationHistory((prev) => [
       ...prev,
@@ -306,8 +306,8 @@ export default function Home() {
             </div>
           ) : (
             <ContinuousResponseView
-              timeline={allTimelineItems}
               isLoading={isLoading}
+              timeline={allTimelineItems}
             />
           )}
         </div>
